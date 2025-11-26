@@ -1,0 +1,13 @@
+{
+    "1": {
+        "products": {
+            "Blueberries": 2,
+            "Grapes": 3,
+            "Pineapple": 5,
+            "Watermelon": 1,
+            "Chips": 5,
+            "Cookies": 4
+        },
+        "total_price": 75
+    }
+}

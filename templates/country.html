@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='gj-letter-design-logo-2-ad81ea3fc4b7f152ba4ebbcb3e2a0011d78ee2e6be258f57b0d20bd36fcc8c38-removebg-preview.png') }}">
+    <title>ForecastX – Weather Insights for {{ country }} Cities</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style1.css') }}">
+</head>
+<body>
+
+<h1>🌦️{{ country }} Live City Weather Temperature Heatmap</h1>
+<img src="{{ plot_url }}" alt="Plot Image">
+
+<div class="weather-container">
+    <div class="weather-item">
+        <h2>🔥Hottest City</h2>
+        <p>{{highest_city}}</p>
+    </div>
+    <div class="weather-item">
+        <h2>❄️Coldest City</h2>
+        <p>{{least_city}}</p>
+    </div>
+    <div class="weather-item">
+        <h2>🌡️Average Temperature</h2>
+        <p>{{mean_temp}}°C</p>
+    </div>
+</div>
+
+<h2>Available Cities in {{ country }}:</h2>
+<form action="/get-city" method="GET">
+    <label for="city">Enter a City to Get Details:</label>
+    <select id="city" name="city">
+        {{ tags | safe }}
+    </select>
+    <br><br>
+    <button type="submit">View Report</button>
+</form>
+</body>
+</html>

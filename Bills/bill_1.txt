@@ -1,0 +1,19 @@
+***** BELLORA GROCERY SHOP *****
+456 Desert Blvd, Phoenix, Arizona, United States
+Date: 2025-10-09 09:26:02
+Customer ID: 1
+----------------------------------------
+Product               Qty  Price   Total
+----------------------------------------
+Bananas                 1   2.00    2.00
+Oranges                 2   4.00    8.00
+Cookies                 2   4.00    8.00
+Pretzels                2   3.00    6.00
+Milk                    2   3.00    6.00
+Eggs                    2   4.00    8.00
+Water Bottle            1   1.00    1.00
+----------------------------------------
+                           Total   39.00
+----------------------------------------
+Thank you for shopping at BELLORA GROCERY!
+Visit Again!

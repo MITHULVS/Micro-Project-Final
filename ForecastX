@@ -1,0 +1,169 @@
+from flask import Flask, request, render_template, redirect, url_for
+import json
+import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd
+import requests
+import os
+from matplotlib.colors import ListedColormap
+import numpy as np
+
+# -------------------------------
+# Flask App Setup
+# -------------------------------
+app = Flask(__name__)
+
+# OpenWeatherMap API
+API_KEY = '5fc04c3d8de81adaebd32954bc0f7a1b'
+BASE_URL = 'https://api.openweathermap.org/data/2.5/weather'
+
+# Load city-country data from JSON
+file_path = 'top_10_countries_with_cities.json'
+with open(file_path, 'r') as file:
+    data = json.load(file)
+# -------------------------------
+# Helper Functions
+# -------------------------------
+
+def getweather(city):
+    """Build weather API parameters"""
+    return {
+        'q': city,
+        'appid': API_KEY,
+        'units': 'metric'
+    }
+
+def citydetail(city):
+    """Get full weather detail for a single city"""
+    y = getweather(city)
+    response = requests.get(BASE_URL, params=y)
+    response.raise_for_status()
+    info = response.json()
+
+    details = {
+        'city_name': info['name'],
+        'country': info['sys']['country'],
+        'main_weather': info['weather'][0]['main'],
+        'description': info['weather'][0]['description'],
+        'temp': info['main']['temp'],
+        'feels_like': info['main']['feels_like'],
+        'humidity': info['main']['humidity'],
+        'wind_speed': info['wind']['speed'],
+        'wind_deg': info['wind']['deg'],
+        'pressure': info['main']['pressure'],
+        'cloudiness': info['clouds']['all'],
+        'visibility': info.get('visibility', 'N/A'),
+        'lat': info['coord']['lat'],
+        'lon': info['coord']['lon'],
+        'icon': f"http://openweathermap.org/img/wn/{info['weather'][0]['icon']}@2x.png"
+    }
+
+    return details
+
+def Forgraph(country):
+    """Generate heatmap and temperature stats with dynamic color ranges"""
+    data1 = {"City": [], "Temperature": []}
+
+    for i in range(10):
+        y = getweather(data[country][i])
+        try:
+            response = requests.get(BASE_URL, params=y)
+            response.raise_for_status()
+            info = response.json()
+            data1['City'].append(info['name'])
+            data1['Temperature'].append(info['main']['temp'])
+        except requests.exceptions.HTTPError:
+            print(f"❌ City {data[country][i]} not found or wrong API key.")
+        except Exception as e:
+            print("❗ Error:", e)
+
+    df = pd.DataFrame(data1)
+    df_sorted = df.sort_values(by='Temperature', ascending=True)
+
+    least_city = df_sorted.iloc[0]['City']
+    highest_city = df_sorted.iloc[-1]['City']
+    mean_temp = df['Temperature'].mean()
+
+    # -----------------------------
+    # Dynamic Color Mapping
+    # -----------------------------
+    num_colors = 12  # Number of discrete colors
+    min_temp = df_sorted['Temperature'].min()
+    max_temp = df_sorted['Temperature'].max()
+    bins = np.linspace(min_temp, max_temp, num_colors)
+
+    def temp_to_color_index(temp):
+        """Map temperature to color index based on bins"""
+        return np.digitize(temp, bins) - 1  # np.digitize is 1-based
+
+    color_indices = [temp_to_color_index(t) for t in df_sorted['Temperature']]
+    heatmap_data = pd.DataFrame([color_indices], columns=df_sorted['City'])
+
+    # Define gradient colormap
+    cmap = ListedColormap([
+        '#0d1b2a', '#1b263b', '#415a77', '#778da9',
+        '#e0e1dd', '#ffb703', '#fb8500', '#d62828',
+        '#800000', '#ff4500', '#ffd700', '#ffff00'
+    ])
+
+    plt.figure(figsize=(15, 6))
+    sns.heatmap(
+        heatmap_data,
+        annot=df_sorted['Temperature'].values.reshape(1, -1),
+        fmt=".1f",
+        cmap=cmap,
+        cbar=True,
+        linewidths=0.7
+    )
+    plt.xticks(rotation=45, ha='right')
+    plt.yticks([])
+    plt.tight_layout()
+
+    plot_path = os.path.join('static', 'plot.png')
+    plt.savefig(plot_path)
+    plt.close()
+
+    return plot_path, highest_city, mean_temp, least_city, country
+
+# -------------------------------
+# Flask Routes
+# -------------------------------
+
+@app.route('/')
+def home():
+    # Pass the full data dictionary to the template
+    return render_template('index.html', data=data)
+
+
+@app.route('/get-country')
+def get_country():
+    country_name = request.args.get('country')
+    return redirect(url_for('show_country', country=country_name))
+
+@app.route('/country')
+def show_country():
+    country = request.args.get('country')
+    tags = ''.join(f'<option value="{i}">{i}</option>' for i in data[country])
+    plot_path, highest_city, mean_temp, least_city, _ = Forgraph(country)
+
+    return render_template(
+        'country.html',
+        country=country,
+        tags=tags,
+        plot_url=plot_path,
+        highest_city=highest_city,
+        mean_temp=round(mean_temp),
+        least_city=least_city
+    )
+
+@app.route('/get-city')
+def get_city():
+    city = request.args.get('city')
+    info = citydetail(city)
+    return render_template('index1.html', **info)
+
+# -------------------------------
+# Run the App
+# -------------------------------
+if __name__ == '__main__':
+    app.run(debug=True)

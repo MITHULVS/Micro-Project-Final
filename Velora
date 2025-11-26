@@ -1,0 +1,138 @@
+from flask import Flask, render_template, request
+import json
+import os
+from datetime import datetime
+
+app = Flask(__name__)
+
+# Products divided into sections
+product_sections = {
+    "Fruits": [
+        {"image": "https://images.pexels.com/photos/347926/pexels-photo-347926.jpeg", "name": "Apples", "grams": "2 lb", "price": 3},
+        {"image": "https://images.pexels.com/photos/2872755/pexels-photo-2872755.jpeg", "name": "Bananas", "grams": "2 lb", "price": 2},
+        {"image": "https://images.pexels.com/photos/1738520/pexels-photo-1738520.jpeg", "name": "Oranges", "grams": "3 lb", "price": 4},
+        {"image": "https://images.pexels.com/photos/46174/strawberries-berries-fruit-freshness-46174.jpeg", "name": "Strawberries", "grams": "1 lb", "price": 5},
+        {"image": "https://images.pexels.com/photos/139749/pexels-photo-139749.jpeg", "name": "Blueberries", "grams": "1 lb", "price": 6},
+        {"image": "https://images.pexels.com/photos/708777/pexels-photo-708777.jpeg", "name": "Grapes", "grams": "2 lb", "price": 4},
+        {"image": "https://images.pexels.com/photos/947878/pexels-photo-947878.jpeg", "name": "Pineapple", "grams": "1 pc", "price": 3},
+        {"image": "https://images.pexels.com/photos/59830/melons-water-melons-fruit-green-59830.jpeg", "name": "Watermelon", "grams": "4 lb", "price": 5}
+    ],
+    "Vegetables": [
+        {"image": "https://images.pexels.com/photos/1721073/pexels-photo-1721073.jpeg", "name": "Carrots", "grams": "2 lb", "price": 2},
+        {"image": "https://images.pexels.com/photos/28935178/pexels-photo-28935178.jpeg", "name": "Broccoli", "grams": "1 lb", "price": 3},
+        {"image": "https://images.pexels.com/photos/2325843/pexels-photo-2325843.jpeg", "name": "Spinach", "grams": "1 lb", "price": 3},
+        {"image": "https://images.pexels.com/photos/1367243/pexels-photo-1367243.jpeg", "name": "Tomatoes", "grams": "2 lb", "price": 3},
+        {"image": "https://images.pexels.com/photos/7543157/pexels-photo-7543157.jpeg", "name": "Cucumbers", "grams": "1 lb", "price": 2},
+        {"image": "https://images.pexels.com/photos/4197444/pexels-photo-4197444.jpeg", "name": "Onions", "grams": "3 lb", "price": 2}
+    ],
+    "Snacks & Cereals": [
+        {"image": "https://images.pexels.com/photos/4205755/pexels-photo-4205755.jpeg", "name": "Chips", "grams": "8 oz", "price": 3},
+        {"image": "https://images.pexels.com/photos/230325/pexels-photo-230325.jpeg", "name": "Cookies", "grams": "12 oz", "price": 4},
+        {"image": "https://images.pexels.com/photos/13005062/pexels-photo-13005062.jpeg", "name": "Popcorn", "grams": "3 oz", "price": 2},
+        {"image": "https://images.pexels.com/photos/1718383/pexels-photo-1718383.jpeg", "name": "Pretzels", "grams": "12 oz", "price": 3}
+    ],
+    "Dairy & Eggs": [
+        {"image": "https://images.pexels.com/photos/4349811/pexels-photo-4349811.jpeg", "name": "Milk", "grams": "1 qt", "price": 3},
+        {"image": "https://images.pexels.com/photos/821365/pexels-photo-821365.jpeg", "name": "Cheese", "grams": "8 oz", "price": 5},
+        {"image": "https://images.pexels.com/photos/7965940/pexels-photo-7965940.jpeg", "name": "Butter", "grams": "1 lb", "price": 4},
+        {"image": "https://images.pexels.com/photos/6823332/pexels-photo-6823332.jpeg", "name": "Yogurt", "grams": "16 oz", "price": 3},
+        {"image": "https://images.pexels.com/photos/162712/egg-white-food-protein-162712.jpeg", "name": "Eggs", "grams": "12 pcs", "price": 4},
+        {"image": "https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg", "name": "Coffee Powder", "grams": "16 oz", "price": 3},
+    ],
+    "Beverages": [
+        {"image": "https://images.pexels.com/photos/158053/fresh-orange-juice-squeezed-refreshing-citrus-158053.jpeg", "name": "Orange Juice", "grams": "1 qt", "price": 3},
+        {"image": "https://images.pexels.com/photos/1000084/pexels-photo-1000084.jpeg", "name": "Water Bottle", "grams": "16 fl oz", "price": 1},
+        {"image": "https://images.pexels.com/photos/12310174/pexels-photo-12310174.jpeg", "name": "Energy Drink", "grams": "8 fl oz", "price": 3},
+        {"image": "https://images.pexels.com/photos/1320998/pexels-photo-1320998.jpeg", "name": "Lemonade", "grams": "1 qt", "price": 3}
+    ]
+}
+
+
+# JSON file to store orders
+ORDERS_FILE = "orders.json"
+BILLS_FOLDER = "bill"
+os.makedirs(BILLS_FOLDER, exist_ok=True)
+
+# Load existing orders if file exists
+if os.path.exists(ORDERS_FILE):
+    with open(ORDERS_FILE, "r") as f:
+        customer_orders = json.load(f)
+else:
+    customer_orders = {}
+
+# Auto-incrementing customer ID
+next_customer_id = max([int(k) for k in customer_orders.keys()], default=0) + 1
+
+@app.route("/")
+def landing():
+    return render_template("landing.html")
+
+@app.route("/home")
+def home():
+    # Pass product sections to template
+    return render_template("test.html", product_sections=product_sections)
+
+@app.route("/submit", methods=["POST"])
+def submit():
+    global next_customer_id, customer_orders
+
+    order_data = []
+
+    # Collect quantities safely
+    for section in product_sections.values():
+        for product in section:
+            try:
+                qty = int(request.form.get(f"quantity-{product['name']}", 0))
+            except ValueError:
+                qty = 0
+            if qty > 0:
+                line_total = qty * product['price']
+                order_data.append({
+                    "name": product['name'],
+                    "qty": qty,
+                    "price": product['price'],
+                    "line_total": line_total
+                })
+
+    if order_data:
+        # Calculate total price
+        total_price = sum(item["line_total"] for item in order_data)
+
+        # Save order in JSON
+        customer_orders[str(next_customer_id)] = {
+            "products": {item["name"]: item["qty"] for item in order_data},
+            "total_price": total_price
+        }
+        with open(ORDERS_FILE, "w") as f:
+            json.dump(customer_orders, f, indent=4)
+
+        customer_id = next_customer_id
+        next_customer_id += 1
+
+        # Generate professional bill
+        bill_filename = os.path.join(BILLS_FOLDER, f"bill_{customer_id}.txt")
+        with open(bill_filename, "w") as bill_file:
+            bill_file.write("***** BELLORA GROCERY SHOP *****\n")
+            bill_file.write("456 Desert Blvd, Phoenix, Arizona, United States\n")
+            bill_file.write(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            bill_file.write(f"Customer ID: {customer_id}\n")
+            bill_file.write("-" * 40 + "\n")
+            bill_file.write(f"{'Product':20}{'Qty':>5}{'Price':>7}{'Total':>8}\n")
+            bill_file.write("-" * 40 + "\n")
+
+            for item in order_data:
+                bill_file.write(f"{item['name']:20}{item['qty']:>5}{item['price']:>7.2f}{item['line_total']:>8.2f}\n")
+
+            bill_file.write("-" * 40 + "\n")
+            bill_file.write(f"{'Total':>32}{total_price:>8.2f}\n")
+            bill_file.write("-" * 40 + "\n")
+            bill_file.write("Thank you for shopping at BELLORA GROCERY!\n")
+            bill_file.write("Visit Again!\n")
+
+        return render_template("submit.html", order_data=order_data, total_price=total_price, customer_id=customer_id, message="Order placed successfully!")
+
+    else:
+        return render_template("submit.html", order_data=[], total_price=0, customer_id=None, message="No products selected.")
+
+if __name__ == "__main__":
+    app.run(debug=True)

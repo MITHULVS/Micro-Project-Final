@@ -1,0 +1,267 @@
+/* ================== Base Styles ================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* ================== Page Title ================== */
+.page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 40px;
+}
+
+/* ================== Product Container ================== */
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* ================== Product Card ================== */
+.product-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 90%;
+    max-width: 300px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ================== Product Image ================== */
+.product-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+}
+
+.product-image:hover {
+    transform: scale(1.05);
+}
+
+/* ================== Product Name ================== */
+.product-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #111;
+    text-align: center;
+}
+
+/* ================== Product Details ================== */
+.product-grams {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.product-price {
+    font-weight: bold;
+    color: #000; /* Black price */
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+/* ================== Quantity Buttons ================== */
+.product-quantity {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.qty-btn {
+    background-color: #000; /* Black button */
+    border: none;
+    color: #fff; /* White text + / - */
+    padding: 10px 15px;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.qty-btn:hover {
+    background-color: #333;
+    transform: scale(1.05);
+}
+
+.qty-count {
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 35px;
+    text-align: center;
+}
+
+/* ================== Animations ================== */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+/* ================== Responsive Media Queries ================== */
+
+/* Medium devices */
+@media (min-width: 600px) {
+    .product-card {
+        width: 45%;
+    }
+
+    .page-title {
+        font-size: 3rem;
+    }
+}
+
+/* Large devices */
+@media (min-width: 900px) {
+    .product-card {
+        width: 28%;
+    }
+
+    .product-name {
+        font-size: 1.3rem;
+    }
+
+    .product-price {
+        font-size: 1.2rem;
+    }
+}
+
+/* Extra Large devices */
+@media (min-width: 1200px) {
+    .product-card {
+        width: 22%;
+    }
+}
+
+/* ================== Misc Utilities ================== */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ================== Extra Styling ================== */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.05), rgba(0,0,0,0.05));
+    pointer-events: none;
+}
+
+/* ================== Footer Space ================== */
+body::after {
+    content: "";
+    display: block;
+    height: 50px;
+}
+
+/* ================== Card Shadow Variations ================== */
+.product-card:nth-child(odd) {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.product-card:nth-child(even) {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ================== Hover Effects ================== */
+.product-card:hover .product-name {
+    color: #ff5722;
+}
+
+.product-card:hover .product-price {
+    color: #000; /* Keep black on hover */
+}
+
+/* ================== Final Touches ================== */
+/* Spacing for mobile */
+@media (max-width: 500px) {
+    .product-card {
+        padding: 15px;
+    }
+
+    .qty-btn {
+        padding: 8px 12px;
+        font-size: 16px;
+    }
+
+    .product-name {
+        font-size: 1.1rem;
+    }
+}
+.submit-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.submit-btn {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #333;
+    transform: scale(1.05);
+}
+/* ================== Total Price ================== */
+.total-container {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Submit button already included before */

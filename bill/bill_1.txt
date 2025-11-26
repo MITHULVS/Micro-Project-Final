@@ -1,0 +1,18 @@
+***** BELLORA GROCERY SHOP *****
+456 Desert Blvd, Phoenix, Arizona, United States
+Date: 2025-10-11 19:06:28
+Customer ID: 1
+----------------------------------------
+Product               Qty  Price   Total
+----------------------------------------
+Blueberries             2   6.00   12.00
+Grapes                  3   4.00   12.00
+Pineapple               5   3.00   15.00
+Watermelon              1   5.00    5.00
+Chips                   5   3.00   15.00
+Cookies                 4   4.00   16.00
+----------------------------------------
+                           Total   75.00
+----------------------------------------
+Thank you for shopping at BELLORA GROCERY!
+Visit Again!

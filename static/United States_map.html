@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_752ca407963e83086a4448a2097d23ea {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_752ca407963e83086a4448a2097d23ea" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_752ca407963e83086a4448a2097d23ea = L.map(
+                "map_752ca407963e83086a4448a2097d23ea",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_275f04a7bd2a08f571b8821bb53a1f08 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_275f04a7bd2a08f571b8821bb53a1f08.addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+            var circle_marker_bf0b717a029b23139cd13e6971a197c4 = L.circleMarker(
+                [40.7143, -74.006],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_40614f25d84e50deba15056d9919557d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_add4b018971b0e72fb6db405ad9e9cda = $(`<div id="html_add4b018971b0e72fb6db405ad9e9cda" style="width: 100.0%; height: 100.0%;">             <b>New York, US</b><br>             🌡️ Temp: 14.47°C<br>             💧 Humidity: 54%<br>             🌬️ Wind: 5.8 m/s<br>             ☁️ Clouds: 1%<br>             <img src='http://openweathermap.org/img/wn/01n@2x.png' width='50'>             </div>`)[0];
+                popup_40614f25d84e50deba15056d9919557d.setContent(html_add4b018971b0e72fb6db405ad9e9cda);
+            
+        
+
+        circle_marker_bf0b717a029b23139cd13e6971a197c4.bindPopup(popup_40614f25d84e50deba15056d9919557d)
+        ;
+
+        
+    
+    
+            var circle_marker_9d4760a1a5454f8ca520737985b6e94a = L.circleMarker(
+                [34.0522, -118.2437],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_b1b8f24cc2cbd5f276f0e0923637db00 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b8fbe16cd3f79777347c21806ce7ad15 = $(`<div id="html_b8fbe16cd3f79777347c21806ce7ad15" style="width: 100.0%; height: 100.0%;">             <b>Los Angeles, US</b><br>             🌡️ Temp: 18.01°C<br>             💧 Humidity: 80%<br>             🌬️ Wind: 1.64 m/s<br>             ☁️ Clouds: 0%<br>             <img src='http://openweathermap.org/img/wn/01n@2x.png' width='50'>             </div>`)[0];
+                popup_b1b8f24cc2cbd5f276f0e0923637db00.setContent(html_b8fbe16cd3f79777347c21806ce7ad15);
+            
+        
+
+        circle_marker_9d4760a1a5454f8ca520737985b6e94a.bindPopup(popup_b1b8f24cc2cbd5f276f0e0923637db00)
+        ;
+
+        
+    
+    
+            var circle_marker_2638d09171f6bfa59b1393e9e8c41f75 = L.circleMarker(
+                [41.85, -87.65],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_def9eee6a0c1a099cf24e97a3683ac48 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8643c9a7b42f87321ca2c98669877ee9 = $(`<div id="html_8643c9a7b42f87321ca2c98669877ee9" style="width: 100.0%; height: 100.0%;">             <b>Chicago, US</b><br>             🌡️ Temp: 9.12°C<br>             💧 Humidity: 67%<br>             🌬️ Wind: 2.54 m/s<br>             ☁️ Clouds: 0%<br>             <img src='http://openweathermap.org/img/wn/01n@2x.png' width='50'>             </div>`)[0];
+                popup_def9eee6a0c1a099cf24e97a3683ac48.setContent(html_8643c9a7b42f87321ca2c98669877ee9);
+            
+        
+
+        circle_marker_2638d09171f6bfa59b1393e9e8c41f75.bindPopup(popup_def9eee6a0c1a099cf24e97a3683ac48)
+        ;
+
+        
+    
+    
+            var circle_marker_362bb29dbc1d7b6dc8696fa429203229 = L.circleMarker(
+                [29.7633, -95.3633],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_63d04a23f5e669e8f780f0386d06af50 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67c7851e784d048173ad8145a31f882a = $(`<div id="html_67c7851e784d048173ad8145a31f882a" style="width: 100.0%; height: 100.0%;">             <b>Houston, US</b><br>             🌡️ Temp: 26.72°C<br>             💧 Humidity: 74%<br>             🌬️ Wind: 3.42 m/s<br>             ☁️ Clouds: 72%<br>             <img src='http://openweathermap.org/img/wn/04n@2x.png' width='50'>             </div>`)[0];
+                popup_63d04a23f5e669e8f780f0386d06af50.setContent(html_67c7851e784d048173ad8145a31f882a);
+            
+        
+
+        circle_marker_362bb29dbc1d7b6dc8696fa429203229.bindPopup(popup_63d04a23f5e669e8f780f0386d06af50)
+        ;
+
+        
+    
+    
+            var circle_marker_1325b88b73aee0c0a0813bff82bf186e = L.circleMarker(
+                [33.4484, -112.074],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_49294f4dd060b04ec84b34a1428cd0ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6be7d46aaf56d75530934befca5666b = $(`<div id="html_f6be7d46aaf56d75530934befca5666b" style="width: 100.0%; height: 100.0%;">             <b>Phoenix, US</b><br>             🌡️ Temp: 27.56°C<br>             💧 Humidity: 33%<br>             🌬️ Wind: 1.81 m/s<br>             ☁️ Clouds: 7%<br>             <img src='http://openweathermap.org/img/wn/01n@2x.png' width='50'>             </div>`)[0];
+                popup_49294f4dd060b04ec84b34a1428cd0ea.setContent(html_f6be7d46aaf56d75530934befca5666b);
+            
+        
+
+        circle_marker_1325b88b73aee0c0a0813bff82bf186e.bindPopup(popup_49294f4dd060b04ec84b34a1428cd0ea)
+        ;
+
+        
+    
+    
+            var circle_marker_f116caa6e549174e850f5030d6dd8401 = L.circleMarker(
+                [39.9523, -75.1638],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_1fcef138a9749a16fee2b4556217b20b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e820204739911b0b33cd5d6940f4eae9 = $(`<div id="html_e820204739911b0b33cd5d6940f4eae9" style="width: 100.0%; height: 100.0%;">             <b>Philadelphia, US</b><br>             🌡️ Temp: 13.86°C<br>             💧 Humidity: 54%<br>             🌬️ Wind: 4.97 m/s<br>             ☁️ Clouds: 0%<br>             <img src='http://openweathermap.org/img/wn/01n@2x.png' width='50'>             </div>`)[0];
+                popup_1fcef138a9749a16fee2b4556217b20b.setContent(html_e820204739911b0b33cd5d6940f4eae9);
+            
+        
+
+        circle_marker_f116caa6e549174e850f5030d6dd8401.bindPopup(popup_1fcef138a9749a16fee2b4556217b20b)
+        ;
+
+        
+    
+    
+            var circle_marker_284de2d662cc6a6ee18a71ffa3a21af9 = L.circleMarker(
+                [29.4241, -98.4936],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_bc89f1d82214c48a2ece2f9fac4b2bb7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e4c61ee9a32e35b9e3201945fe50bdeb = $(`<div id="html_e4c61ee9a32e35b9e3201945fe50bdeb" style="width: 100.0%; height: 100.0%;">             <b>San Antonio, US</b><br>             🌡️ Temp: 26.58°C<br>             💧 Humidity: 58%<br>             🌬️ Wind: 2.24 m/s<br>             ☁️ Clouds: 99%<br>             <img src='http://openweathermap.org/img/wn/04n@2x.png' width='50'>             </div>`)[0];
+                popup_bc89f1d82214c48a2ece2f9fac4b2bb7.setContent(html_e4c61ee9a32e35b9e3201945fe50bdeb);
+            
+        
+
+        circle_marker_284de2d662cc6a6ee18a71ffa3a21af9.bindPopup(popup_bc89f1d82214c48a2ece2f9fac4b2bb7)
+        ;
+
+        
+    
+    
+            var circle_marker_3e6008c361ee55ce865c4d9cb3fe28e3 = L.circleMarker(
+                [32.7153, -117.1573],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_11fa273ebfd39cb4bfee9fbecf03cf4f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ce7f22160b8ffbc64ab11e76efc1335e = $(`<div id="html_ce7f22160b8ffbc64ab11e76efc1335e" style="width: 100.0%; height: 100.0%;">             <b>San Diego, US</b><br>             🌡️ Temp: 18.66°C<br>             💧 Humidity: 84%<br>             🌬️ Wind: 3.65 m/s<br>             ☁️ Clouds: 0%<br>             <img src='http://openweathermap.org/img/wn/01n@2x.png' width='50'>             </div>`)[0];
+                popup_11fa273ebfd39cb4bfee9fbecf03cf4f.setContent(html_ce7f22160b8ffbc64ab11e76efc1335e);
+            
+        
+
+        circle_marker_3e6008c361ee55ce865c4d9cb3fe28e3.bindPopup(popup_11fa273ebfd39cb4bfee9fbecf03cf4f)
+        ;
+
+        
+    
+    
+            var circle_marker_4a45f1103d31651e9b064a927cf45b8a = L.circleMarker(
+                [32.7668, -96.7836],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_0f2758c9ceeb06cf704f5f89df7fbfb3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f8aacd87bebc160c78f667e45aefa652 = $(`<div id="html_f8aacd87bebc160c78f667e45aefa652" style="width: 100.0%; height: 100.0%;">             <b>Dallas, US</b><br>             🌡️ Temp: 25.2°C<br>             💧 Humidity: 71%<br>             🌬️ Wind: 4.62 m/s<br>             ☁️ Clouds: 46%<br>             <img src='http://openweathermap.org/img/wn/03n@2x.png' width='50'>             </div>`)[0];
+                popup_0f2758c9ceeb06cf704f5f89df7fbfb3.setContent(html_f8aacd87bebc160c78f667e45aefa652);
+            
+        
+
+        circle_marker_4a45f1103d31651e9b064a927cf45b8a.bindPopup(popup_0f2758c9ceeb06cf704f5f89df7fbfb3)
+        ;
+
+        
+    
+    
+            var circle_marker_1336e09f7ee1c91822e5435c66d77e53 = L.circleMarker(
+                [37.3394, -121.895],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(map_752ca407963e83086a4448a2097d23ea);
+        
+    
+        var popup_db1905af3f2615b96a370e4d5e726f59 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a4947c00ea8a264c9232efee56aad99 = $(`<div id="html_6a4947c00ea8a264c9232efee56aad99" style="width: 100.0%; height: 100.0%;">             <b>San Jose, US</b><br>             🌡️ Temp: 17.18°C<br>             💧 Humidity: 74%<br>             🌬️ Wind: 2.33 m/s<br>             ☁️ Clouds: 31%<br>             <img src='http://openweathermap.org/img/wn/03n@2x.png' width='50'>             </div>`)[0];
+                popup_db1905af3f2615b96a370e4d5e726f59.setContent(html_6a4947c00ea8a264c9232efee56aad99);
+            
+        
+
+        circle_marker_1336e09f7ee1c91822e5435c66d77e53.bindPopup(popup_db1905af3f2615b96a370e4d5e726f59)
+        ;
+
+        
+    
+</script>
+</html>

@@ -1,0 +1,14 @@
+{
+    "1": {
+        "products": {
+            "Bananas": 1,
+            "Oranges": 2,
+            "Cookies": 2,
+            "Pretzels": 2,
+            "Milk": 2,
+            "Eggs": 2,
+            "Water Bottle": 1
+        },
+        "total_price": 39
+    }
+}

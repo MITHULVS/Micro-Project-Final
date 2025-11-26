@@ -1,0 +1,166 @@
+/* Simple and Attractive CSS for City Selection Page */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.weather-container {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    padding: 20px;
+    flex-wrap: wrap;
+    background-color: #ffffff;
+    border-radius: 10px;
+    opacity: 0.9
+}
+
+.weather-item {
+    padding: 20px 30px;
+    text-align: center;
+}
+
+.weather-item h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: rgb(17, 17, 17);
+}
+
+.weather-item p {
+    font-size: 18px;
+    color: #333;
+}
+
+body {
+  background-image: url('Earth from Space.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    font-weight: 300;
+}
+
+h2 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    font-weight: 400;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+}
+
+/* Map Container */
+.map-container {
+    margin-top: 40px;
+    padding: 25px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.map-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.6);
+}
+
+.map-container h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.map-container p {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Button Styling */
+.map-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #00aaff, #0055ff);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.map-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+    background: linear-gradient(45deg, #0055ff, #00aaff);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .map-container h2 {
+        font-size: 1.5rem;
+    }
+    .map-container p {
+        font-size: 1rem;
+    }
+    .map-button {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .map-container h2 {
+        font-size: 1.3rem;
+    }
+    .map-container p {
+        font-size: 0.9rem;
+    }
+    .map-button {
+        font-size: 0.95rem;
+        padding: 8px 18px;
+    }
+}
